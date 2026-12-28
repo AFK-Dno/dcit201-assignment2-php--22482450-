@@ -125,7 +125,11 @@ Grandparent: Product
   
 SmartPhone can use $this->name because it is protected, so subclasses can access it. $sku is private to Product, so subclasses must use getSku().
 
-Error after overriding getSku() in FoodItem:
+Error after overriding getSku() in FoodItem:Fatal error: Cannot override final method Product::getSku() in .../q2-inheritance/FoodItem.php on line ...
+
+getSku() is declared final in Product, so no subclass can override it. PHP stops with a fatal error when it loads the class.
+
+
 
 # **q3-polymorphism**
 
@@ -136,90 +140,96 @@ Requires PHP 8.1 or later. Run: `cd q3-polymorphism` then `php index.php`
 
 - Output
 
-TRANSPORT FARES FOR A 20 KM TRIP
+Invalid number caught: Phone number must be 10 digits starting with 0
+Network (MTN, Telecel, AirtelTigo): MTN
 
-========== STAFF PAY (ID | Name | Role | Pay) ==========
+Phone number: 0241234567
 
-E001 | Abena Owusu | Salaried | GHS 4500.00
+Card number (use a made-up one): 4111111111111111
 
-E002 | Yaw Darko | Hourly | GHS 4375.00
+Bank name: GCB
 
-E003 | Efua Asante | Commission | GHS 3500.00
+Amount: GHS 200.00 | MTN Mobile Money (0241234567) | Fee: GHS 2.00 | Total: GHS 202.00
 
-E004 | Kwame Ofori | Intern | GHS 1200.00
+Amount: GHS 200.00 | Card ending 1111 | Fee: GHS 5.00 | Total: GHS 205.00
 
-========== TOTAL PAYROLL ==========
+Amount: GHS 200.00 | Cash | Fee: GHS 0.00 | Total: GHS 200.00
 
-Total: GHS 13575.00
+Amount: GHS 200.00 | Bank Transfer (GCB) | Fee: GHS 3.50 | Total: GHS 203.50
 
-========== BONUS FOR ABENA OWUSU ==========
-
-Default bonus (10%): GHS 450.00
-
-Custom bonus (15%):  GHS 675.00
-
-========== STAFF DETAILS ==========
-
-Abena Owusu is on a fixed amount
-
-Yaw Darko worked 170.0 hours
-
-Efua Asante sold GHS 30000.00
-
-Kwame Ofori is on a fixed amount
+Total fees: GHS 10.50
 
 
 - Answer to in your README question.
 
-  The two calculateBonus methods in Payroll (overloading) show compile-time polymorphism and the overriding of calculatePay() and getRole used by the toString() show run-time polymorphism.
-
-  The array type Employee[] only decides which methods we may call. Each method is still an object of its own class, and Java runs that class's version of an overridden method while the program is running.
+  checkout() calls getName() and getFee() through the PaymentMethod interface. At run time PHP runs the version belonging to the actual object, so each object gives its own result.For a gift voucher, add a GiftVoucher class that implements PaymentMethod, then create an object of it where payments are made. checkout(), the interface and the other payment classes do not change
 
 
 # **q4-abstraction**
 
 - How to run code
 
-To run code you require Java 17 or better. After setting up on your device, oprn the test file in the folder and run.
+Requires PHP 8.1 or later. Run: `cd q4-abstraction` then `php index.php`
 
 
 - Output
 
-========== SENDING NOTIFICATIONS ==========
+--- Student 1 ---
 
-1. SMS to 0241234567: Lecture moved to Room 2. (GHS 0.05)
-   
-2. SMS to 0209876543: Reminder: exams begin soon. Re... (GHS 0.10)
-   
-3. Email to student@st.ug.edu.gh: Your results are now available... (GHS 0.00)
-   
-4. FAILED: invalid recipient for Email: wrong.address
- 
-5. Push to tok_abc12345: Assignment 1 is due. (GHS 0.00)
+Name: Ama
 
-========== TOTAL COST ==========
+Score (0 to 100): 85
 
-GHS 0.15
+--- Student 2 ---
 
-========== SCHEDULING (SMS and email only) ==========
+Name: Kofi
 
-SMS to 0241234567 scheduled for 2027-01-15 09:00
+Score (0 to 100): 72
 
-SMS to 0209876543 scheduled for 2027-01-15 09:00
+--- Student 3 ---
 
-Email to student@st.ug.edu.gh scheduled for 2027-01-15 09:00
+Name: Esi
+
+Score (0 to 100): 64
+
+Name,Score
+
+Ama,85
+
+Kofi,72
+
+Esi,64
+
+Records: 3
+
+Generated on 2026-12-28
+
+Saved to output/lab_scores.csv
+
+# Lab Scores
+
+| Name | Score |
+
+| --- | --- |
+
+| Ama | 85 |
+
+| Kofi | 72 |
+
+| Esi | 64 |
+
+Records: 3
+
+Generated on 2026-12-28
+
+Saved to output/lab_scores.md
+
+Caught: Cannot instantiate abstract class ReportExporter
+
 
 - Answer to in your README question.
 
-Demo.java:3: error: Notification is abstract; cannot be instantiated 
-
-    Notification n = new Notification("a", "b");
-    
-                  ^
-1 error
-
-Notification is abstract: it has methods with no body (getChannel(), isValidRecipient(), getCost()), so Java does not allow an object of it. We create a subclass object instead.Notification is an abstract class because all notifications share fields, a constructor and the send() code. Schedulable is an interface because it is only an ability that some channels have (SMS and email, not push). A class can extend only one class but can implement several interfaces
-
+export() is final so every exporter follows the same steps: header, rows, footer. formatHeader() and formatRow() are abstract because each format must write these differently.The interface Exportable states what an exporter can do, and saveReport() depends only on it. The abstract class ReportExporter holds the shared data and steps. The trait Timestampable is a reusable method that any class can include, whether or not it is related
 
 # How AI was used.
 
